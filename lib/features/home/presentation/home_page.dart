@@ -11,6 +11,8 @@ import 'package:kalo_app/features/home/presentation/widgets/streak_milestone_dia
 import 'package:kalo_app/features/home/presentation/widgets/weekly_insights_card.dart';
 import 'package:kalo_app/features/home/presentation/widgets/water_progress_ring.dart';
 import 'package:kalo_app/features/home/presentation/widgets/macro_progress_rings.dart';
+import 'package:kalo_app/features/home/presentation/widgets/notification_permission_sheet.dart';
+import 'package:kalo_app/core/providers/notification_settings_provider.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -21,6 +23,16 @@ class HomePage extends ConsumerStatefulWidget {
 
 class _HomePageState extends ConsumerState<HomePage> {
   bool _milestoneChecked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Reading the provider restores saved reminder schedules on app start.
+    ref.read(notificationSettingsProvider);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) maybeShowNotificationPermissionSheet(context, ref);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
