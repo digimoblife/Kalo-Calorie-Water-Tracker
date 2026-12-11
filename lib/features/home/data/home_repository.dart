@@ -31,6 +31,18 @@ class HomeRepository {
         .eq('user_id', user.id)
         .eq('log_date', today);
 
+    final List<dynamic> exerciseLogs = await _supabase
+        .from('exercise_logs')
+        .select()
+        .eq('user_id', user.id)
+        .eq('log_date', today)
+        .order('created_at', ascending: false);
+
+    final int totalBurned = exerciseLogs.fold<int>(
+      0,
+      (sum, item) => sum + ((item['calories_burned'] as num?)?.toInt() ?? 0),
+    );
+
     int totalConsumed = 0;
     double totalProtein = 0;
     double totalCarbs = 0;
@@ -49,6 +61,8 @@ class HomeRepository {
       'profile': profile,
       'logs': logs,
       'totalConsumed': totalConsumed,
+      'total_burned': totalBurned,
+      'exercise_logs': exerciseLogs,
       'totalProtein': totalProtein.round(),
       'totalCarbs': totalCarbs.round(),
       'totalFats': totalFats.round(),

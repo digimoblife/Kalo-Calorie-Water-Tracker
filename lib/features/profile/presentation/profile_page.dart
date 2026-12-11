@@ -188,6 +188,20 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   const Divider(),
                   const Gap(16),
 
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.monitor_weight_outlined),
+                    title: const Text(
+                      AppStrings.weightTracker,
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: const Text(AppStrings.weightProgressSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(AppRoutes.weight),
+                  ),
+                  const Divider(),
+                  const Gap(16),
+
                   // Notification Settings Section
                   Row(
                     children: [

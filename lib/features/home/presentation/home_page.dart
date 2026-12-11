@@ -11,6 +11,9 @@ import 'package:kalo_app/features/home/presentation/widgets/streak_milestone_dia
 import 'package:kalo_app/features/home/presentation/widgets/weekly_insights_card.dart';
 import 'package:kalo_app/features/home/presentation/widgets/water_progress_ring.dart';
 import 'package:kalo_app/features/home/presentation/widgets/macro_progress_rings.dart';
+import 'package:kalo_app/features/home/presentation/widgets/net_calories_stats.dart';
+import 'package:kalo_app/features/exercise/data/exercise_repository.dart';
+import 'package:kalo_app/features/exercise/presentation/log_exercise_sheet.dart';
 import 'package:kalo_app/features/home/presentation/widgets/notification_permission_sheet.dart';
 import 'package:kalo_app/core/providers/notification_settings_provider.dart';
 
@@ -32,6 +35,150 @@ class _HomePageState extends ConsumerState<HomePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) maybeShowNotificationPermissionSheet(context, ref);
     });
+  }
+
+  Widget _buildWeightTile(BuildContext context) {
+    return InkWell(
+      onTap: () => context.push(AppRoutes.weight),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey[200]!),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.grey[100],
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.monitor_weight_outlined, size: 22),
+            ),
+            const Gap(14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    AppStrings.weightProgress,
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  ),
+                  const Gap(2),
+                  Text(
+                    AppStrings.weightProgressSubtitle,
+                    style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExerciseSection(List exerciseLogs) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              AppStrings.exercises,
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            TextButton.icon(
+              onPressed: () async {
+                final saved = await showLogExerciseSheet(context);
+                if (saved && mounted) {
+                  ref.invalidate(dashboardDataProvider);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text(AppStrings.exerciseLogged)),
+                  );
+                }
+              },
+              icon: const Icon(Icons.add, size: 18),
+              label: const Text(AppStrings.logExercise),
+            ),
+          ],
+        ),
+        if (exerciseLogs.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(
+              AppStrings.noExerciseToday,
+              style: TextStyle(color: Colors.grey[600]),
+            ),
+          )
+        else
+          for (final log in exerciseLogs)
+            Dismissible(
+              key: ValueKey('ex_${log['id']}'),
+              direction: DismissDirection.endToStart,
+              background: Container(
+                alignment: Alignment.centerRight,
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.only(right: 20),
+                decoration: BoxDecoration(
+                  color: Colors.red,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(Icons.delete, color: Colors.white),
+              ),
+              onDismissed: (_) async {
+                await ref
+                    .read(exerciseRepositoryProvider)
+                    .deleteLog(log['id'] as int);
+                ref.invalidate(dashboardDataProvider);
+              },
+              child: Container(
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.grey[200]!),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.local_fire_department_outlined),
+                    const Gap(12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            log['exercise_name'] ?? '',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            "${log['duration_minutes']} min",
+                            style: TextStyle(
+                              color: Colors.grey[600],
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      "-${log['calories_burned']} ${AppStrings.kcal}",
+                      style: const TextStyle(fontWeight: FontWeight.w900),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+      ],
+    );
   }
 
   @override
@@ -121,7 +268,11 @@ class _HomePageState extends ConsumerState<HomePage> {
         data: (data) {
           final int target = data['profile']['daily_calorie_target'] ?? 2000;
           final int consumed = data['totalConsumed'];
-          final double progress = (consumed / target).clamp(0.0, 1.0);
+          final int burned = data['total_burned'] ?? 0;
+          final int net = consumed - burned;
+          final int remainingCalories = target - consumed + burned;
+          final List exerciseLogs = data['exercise_logs'] ?? [];
+          final double progress = (net / target).clamp(0.0, 1.0);
 
           final int proteinTarget = data['profile']['protein_target_gram'] ?? 150;
           final int carbsTarget = data['profile']['carbs_target_gram'] ?? 200;
@@ -182,7 +333,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       Column(
                         children: [
                           Text(
-                            "$consumed",
+                            "$net",
                             style: const TextStyle(
                               fontSize: 40,
                               fontWeight: FontWeight.w900,
@@ -201,6 +352,20 @@ class _HomePageState extends ConsumerState<HomePage> {
                     ],
                   ),
 
+                  const Gap(4),
+                  const Text(
+                    AppStrings.netCalories,
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+
+                  const Gap(16),
+
+                  NetCaloriesStats(
+                    intake: consumed,
+                    burned: burned,
+                    remaining: remainingCalories,
+                  ),
+
                   const Gap(32),
 
                   MacroProgressRings(
@@ -215,6 +380,14 @@ class _HomePageState extends ConsumerState<HomePage> {
                   const Gap(24),
 
                   WaterProgressRing(),
+
+                  const Gap(24),
+
+                  _buildWeightTile(context),
+
+                  const Gap(24),
+
+                  _buildExerciseSection(exerciseLogs),
 
                   const Gap(24),
 

@@ -175,4 +175,61 @@ class AppStrings {
   static const String pageNotFound = 'Page Not Found';
   static const String pageNotFoundDesc = 'The page you are looking for does not exist.';
   static const String backToHome = 'Back to Home';
+
+  // ==========================================
+  // Phase 2: Exercise & Net Calories
+  // ==========================================
+  static const String exercise = 'Exercise';
+  static const String logExercise = 'Log Exercise';
+  static const String exercises = 'Exercises';
+  static const String caloriesBurned = 'Calories Burned';
+  static const String burned = 'Burned';
+  static const String durationMinutes = 'Duration (minutes)';
+  static const String selectExercise = 'Select Exercise';
+  static const String customExercise = 'Custom Workout';
+  static const String exerciseLogged = 'Exercise logged successfully!';
+  static const String noExerciseToday = 'No exercise logged today.';
+  static const String netCalories = 'Net Calories';
+  static const String netCaloriesSubtitle = 'Food Intake − Exercise Burned';
+  static const String estBurn = 'Estimated Burn';
+
+  // ==========================================
+  // Phase 2: Body Weight Tracker
+  // ==========================================
+  static const String weightTracker = 'Weight Tracker';
+  static const String logWeight = 'Log Weight';
+  static const String currentWeight = 'Current Weight';
+  static const String weightHistory = 'Weight History';
+  static const String targetWeight = 'Target Weight';
+  static const String weightDifference = 'Weight Difference';
+  static const String weightLogged = 'Weight logged successfully!';
+  static const String notesOptional = 'Notes (Optional)';
+  static const String notesHint = 'e.g. After morning run';
+  static const String bmi = 'BMI';
+  static const String underweight = 'Underweight';
+  static const String normalWeight = 'Normal';
+  static const String overweight = 'Overweight';
+  static const String obese = 'Obese';
+  static const String filter7D = '7D';
+  static const String filter30D = '30D';
+  static const String filter90D = '90D';
+  static const String filterAll = 'All';
+  static const String foodIntake = 'Food Intake';
+  static const String exerciseBurned = 'Exercise Burned';
+  static const String deleteExercise = 'Delete';
+  static const String exerciseDeleted = 'Exercise removed.';
+  static const String enterValidDuration = 'Enter a valid duration.';
+  static const String enterValidCalories = 'Enter valid calories.';
+  static const String exerciseName = 'Workout Name';
+  static const String caloriesBurnedInput = 'Calories Burned (kcal)';
+  static const String weightKg = 'Weight (kg)';
+  static const String enterValidWeight = 'Enter a valid weight (20–300 kg).';
+  static const String date = 'Date';
+  static const String noWeightLogs = 'No weight logged yet. Tap "Log Weight" to start.';
+  static const String totalChange = 'Total Change';
+  static const String weightThisPeriod = 'this period';
+  static const String weightProgress = 'Weight Progress';
+  static const String weightProgressSubtitle = 'Track your weight and BMI';
+  static const String setHeightForBmi = 'Add your height in Profile to see BMI.';
+  static const String deleteWeightLog = 'Delete this entry?';
 }

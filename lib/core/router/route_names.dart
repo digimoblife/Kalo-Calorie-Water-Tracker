@@ -7,6 +7,7 @@ class AppRoutes {
   static const String history = '/history';
   static const String profile = '/profile';
   static const String recap = '/recap';
+  static const String weight = '/weight';
 }
 
 class AppRouteNames {
@@ -18,4 +19,5 @@ class AppRouteNames {
   static const String history = 'history';
   static const String profile = 'profile';
   static const String recap = 'recap';
+  static const String weight = 'weight';
 }

@@ -14,6 +14,7 @@ import 'package:kalo_app/features/history/presentation/history_page.dart';
 import 'package:kalo_app/features/profile/presentation/profile_page.dart';
 import 'package:kalo_app/features/recap/presentation/monthly_recap_page.dart';
 import 'package:kalo_app/features/logging/presentation/add_food_page.dart';
+import 'package:kalo_app/features/weight/presentation/weight_page.dart';
 import 'package:kalo_app/features/logging/presentation/create_food_page.dart';
 
 /// Helper to refresh GoRouter when Supabase auth state changes
@@ -136,6 +137,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.recap,
         name: AppRouteNames.recap,
         builder: (context, state) => const MonthlyRecapPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.weight,
+        name: AppRouteNames.weight,
+        builder: (context, state) => const WeightPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
