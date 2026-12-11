@@ -27,18 +27,7 @@
 
 ---
 
-## 3. 🩺 Google Health Connect Test Matrix
-
-| # | Test Scenario | Action | Expected Outcome | Pass/Fail |
-|---|---|---|---|---|
-| **H1** | Permission Flow | Tap "Connect Health Connect" in Profile | Android Health Connect permission dialog opens; requests Steps, Active Calories, Weight | [ ] |
-| **H2** | Permission Denied | User denies permissions | App handles gracefully; shows snackbar `AppStrings.healthConnectPermissionDenied` without crash | [ ] |
-| **H3** | Sync Steps & Calories | Tap "Sync Now" with permissions granted | Fetches today's active calories; populates `exercise_logs` with `is_automated: true` | [ ] |
-| **H4** | Weight Auto-Sync | Smart scale logs weight to Health Connect | Kalo. detects new weight on app launch; adds to `weight_logs` | [ ] |
-
----
-
-## 4. 🌐 Automated Quality Checks
+## 3. 🌐 Automated Quality Checks
 
 ```bash
 # 1. Static Analysis (Must produce 0 errors/warnings)
@@ -50,5 +39,4 @@ flutter test
 # 3. Check for any non-English strings in newly created files
 grep -rn "AppStrings" lib/features/exercise/
 grep -rn "AppStrings" lib/features/weight/
-grep -rn "AppStrings" lib/core/services/health_connect_service.dart
 ```

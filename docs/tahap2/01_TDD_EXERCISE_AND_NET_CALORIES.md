@@ -19,7 +19,6 @@ create table public.exercise_logs (
   duration_minutes int not null,
   calories_burned int not null,
   met_value numeric default 5.0,
-  is_automated boolean default false, -- true if synced from Health Connect
   log_date date not null default current_date,
   created_at timestamp with time zone default timezone('utc'::text, now())
 );

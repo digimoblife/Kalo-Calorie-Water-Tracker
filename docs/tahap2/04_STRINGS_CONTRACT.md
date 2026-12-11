@@ -50,15 +50,4 @@ The agent MUST append the following static constants into the `AppStrings` class
   static const String filter90D = '90D';
   static const String filterAll = 'All';
 
-  // ==========================================
-  // Phase 2: Google Health Connect
-  // ==========================================
-  static const String healthConnect = 'Google Health Connect';
-  static const String syncHealthConnect = 'Sync Health Connect';
-  static const String syncNow = 'Sync Now';
-  static const String healthConnectSubtitle = 'Sync steps, workouts, and weight automatically';
-  static const String healthConnectConnected = 'Connected to Health Connect';
-  static const String healthConnectPermissionDenied = 'Health Connect permissions were denied.';
-  static const String healthConnectSynced = 'Health data synced successfully!';
-  static const String stepsToday = 'Steps Today';
 ```

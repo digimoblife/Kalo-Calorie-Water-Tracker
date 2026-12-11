@@ -2,7 +2,7 @@
 
 **Project:** Kalo. (Calorie Tracker for Gen Z)  
 **Target Release:** v1.4.0  
-**Focus Area:** *Physical Health, Activity & Automated Metrics*  
+**Focus Area:** *Physical Health & Activity Tracking*  
 **Platform:** Android (Flutter)  
 **Date:** November 7, 2026  
 **Language Standard:** **Strictly English** for all user-facing text (centralized in `AppStrings`)  
@@ -15,15 +15,13 @@
 ### 1.1 Problem Statement
 1. **One-Sided Energy Tracking (Intake Only):** Kalo. currently only tracks calories consumed. Active Gen Z users who work out, run, or walk regularly want to know their **Net Calories** ($\text{Calories In} - \text{Calories Burned}$) so they understand their actual daily energy balance.
 2. **Disconnected Effort & Outcome:** Users log meals consistently, but cannot visualize the real physical payoff because weight is stored only as a single static value in the profile, without history or visual trend charts.
-3. **Manual Data Entry Burden:** Having to log both meals and workouts manually increases friction. Fitness watches and Android phones already record steps and active energy via Google Health Connect.
 
 ### 1.2 Phase 2 Objectives
 * **Complete Energy Equation (Net Calories):** Enable users to log physical exercises manually with MET-based calorie burn calculations, or sync them automatically.
 * **Body Weight Progress & Charting:** Provide a dedicated Weight Tracking dashboard featuring interactive weight charts (`fl_chart`), milestone deltas, and BMI tracking.
-* **Google Health Connect Integration:** Seamlessly read steps, active energy burned, and body weight from Google Health Connect.
 
 ### 1.3 Key Success Metrics
-* **Feature Adoption:** $\ge 35\%$ of daily active users log at least one exercise or sync Health Connect data.
+* **Feature Adoption:** $\ge 35\%$ of daily active users log at least one exercise.
 * **Weight Logging Frequency:** $\ge 60\%$ of users log weight at least once a week.
 * **D30 Retention:** Increase by $+10\%$ driven by tangible progress visualization.
 
@@ -44,12 +42,9 @@
    * Interactive weight history line chart (`7D`, `30D`, `90D`, `All`) with trend lines.
    * BMI indicator with category tags (*Underweight*, *Normal*, *Overweight*, *Obese*).
    * Difference badge (e.g., *"-1.4 kg this month"*).
-3. **Google Health Connect Sync**
-   * Permissions: Read Steps, Read Active Calories Burned, Read Body Weight.
-   * Manual "Sync Now" button + background periodic sync when app opens.
-   * Auto-conversion of daily steps into burned calories if no dedicated workout is recorded.
 
-### Out-of-Scope (Reserved for Phase 3)
+### Out-of-Scope
+* Google Health Connect integration (removed from the plan).
 * Home Screen Android AppWidget.
 * Intermittent Fasting (IF) Timer.
 * GPS route mapping / live workout tracking.
@@ -96,19 +91,6 @@ Default Supported Exercise Categories:
    * Date picker (defaults to today).
    * Optional notes (e.g., *"Morning before breakfast"*).
 
----
-
-### 3.3 Module 3: Google Health Connect Integration
-
-#### Sync Data Mapping
-* **Steps:** Aggregate daily steps $\to$ calculated bonus calories.
-* **Active Calories:** Direct read from Health Connect $\to$ logged as automated exercise.
-* **Weight:** Read recent weight measurements $\to$ automatically updates `weight_logs` if newer.
-
-#### Permission & Privacy
-* Opt-in toggle in Profile: *"Connect with Health Connect"*.
-* If Health Connect app is missing on Android $<14$, link user to Play Store download.
-* Transparent explanation of read-only access.
 
 ---
 
@@ -118,5 +100,4 @@ Default Supported Exercise Categories:
 - [ ] Deleting an exercise log recalculates remaining calories correctly.
 - [ ] Weight logs persist to Supabase `weight_logs` and update the line chart smoothly.
 - [ ] BMI is calculated accurately using the user's height from `profiles`.
-- [ ] Users can deny Health Connect permissions without app crashes or error popups.
 - [ ] All user-facing text is strictly in English.

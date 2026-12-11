@@ -8,10 +8,10 @@
 ## 🛠️ Step-by-Step Task Breakdown
 
 ### Task 1: Add Dependencies & String Contract
-* **Goal:** Install `fl_chart` and `health`, and append English strings.
+* **Goal:** Install `fl_chart`, and append English strings.
 * **Commands:**
   ```bash
-  flutter pub add fl_chart:^1.1.1 health:^13.1.2
+  flutter pub add fl_chart:^1.1.1
   ```
 * **Files to Edit:**
   * `lib/core/constants/app_strings.dart` (Append code from `04_STRINGS_CONTRACT.md`).
@@ -74,20 +74,8 @@
 
 ---
 
-### Task 6: Google Health Connect Service & Native Android
-* **Goal:** Implement sync service and AndroidManifest permissions.
-* **Files to Edit / Create:**
-  * `android/app/src/main/AndroidManifest.xml` (Add Health Connect permissions and rationale activity).
-  * `lib/core/services/health_connect_service.dart` (Fetch steps, calories, weight).
-* **Verification:**
-  ```bash
-  flutter analyze lib/core/services/health_connect_service.dart
-  ```
-
----
-
-### Task 7: Profile Integration & Final QA
-* **Goal:** Add Health Connect toggle and link to Weight Tracker in Profile.
+### Task 6: Profile Integration & Final QA
+* **Goal:** Add link to Weight Tracker in Profile.
 * **Files to Edit:**
   * `lib/features/profile/presentation/profile_page.dart`
 * **Verification:**
