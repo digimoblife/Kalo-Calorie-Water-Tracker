@@ -2,12 +2,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kalo_app/core/constants/app_strings.dart';
+import 'package:kalo_app/core/router/route_names.dart';
 import 'package:kalo_app/features/logging/data/food_repository.dart';
-import 'package:kalo_app/features/logging/presentation/create_food_page.dart';
 
 class AddFoodPage extends ConsumerStatefulWidget {
-  const AddFoodPage({super.key});
+  final String? initialMealType;
+
+  const AddFoodPage({super.key, this.initialMealType});
 
   @override
   ConsumerState<AddFoodPage> createState() => _AddFoodPageState();
@@ -49,7 +52,10 @@ class _AddFoodPageState extends ConsumerState<AddFoodPage> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => _LogFoodSheet(food: food),
+      builder: (context) => _LogFoodSheet(
+        food: food,
+        initialMeal: widget.initialMealType,
+      ),
     );
   }
 
@@ -78,10 +84,7 @@ class _AddFoodPageState extends ConsumerState<AddFoodPage> {
             tooltip: AppStrings.createNewFood,
             icon: const Icon(Icons.playlist_add),
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const CreateFoodPage()),
-              );
+              context.push(AppRoutes.createFood);
             },
           ),
         ],
@@ -127,12 +130,7 @@ class _AddFoodPageState extends ConsumerState<AddFoodPage> {
                             elevation: 0,
                           ),
                           onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const CreateFoodPage(),
-                              ),
-                            );
+                            context.push(AppRoutes.createFood);
                           },
                         ),
                         const Gap(8),
@@ -182,7 +180,9 @@ class _AddFoodPageState extends ConsumerState<AddFoodPage> {
 
 class _LogFoodSheet extends ConsumerStatefulWidget {
   final Map<String, dynamic> food;
-  const _LogFoodSheet({required this.food});
+  final String? initialMeal;
+
+  const _LogFoodSheet({required this.food, this.initialMeal});
 
   @override
   ConsumerState<_LogFoodSheet> createState() => _LogFoodSheetState();
@@ -192,6 +192,23 @@ class _LogFoodSheetState extends ConsumerState<_LogFoodSheet> {
   String _selectedMeal = 'Lunch';
   double _portion = 1.0;
   bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialMeal != null) {
+      final meal = widget.initialMeal!.toLowerCase();
+      if (meal == 'breakfast') {
+        _selectedMeal = 'Breakfast';
+      } else if (meal == 'lunch') {
+        _selectedMeal = 'Lunch';
+      } else if (meal == 'dinner') {
+        _selectedMeal = 'Dinner';
+      } else if (meal == 'snack') {
+        _selectedMeal = 'Snack';
+      }
+    }
+  }
 
   Future<void> _saveLog() async {
     setState(() => _isSaving = true);
@@ -204,8 +221,8 @@ class _LogFoodSheetState extends ConsumerState<_LogFoodSheet> {
             portion: _portion,
           );
       if (mounted) {
-        Navigator.pop(context);
-        Navigator.pop(context);
+        Navigator.pop(context); // Dismiss modal sheet
+        if (context.mounted) context.pop(); // Pop AddFoodPage
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text(AppStrings.foodLogged)),
         );

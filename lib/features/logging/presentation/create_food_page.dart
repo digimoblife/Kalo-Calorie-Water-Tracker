@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kalo_app/core/constants/app_strings.dart';
 import 'package:kalo_app/features/logging/data/food_repository.dart';
 
@@ -51,8 +52,8 @@ class _CreateFoodPageState extends ConsumerState<CreateFoodPage> {
           );
 
       if (mounted) {
-        Navigator.pop(context);
-        Navigator.pop(context);
+        context.pop();
+        if (context.mounted) context.pop();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text(AppStrings.foodCreatedAndLogged)),
         );

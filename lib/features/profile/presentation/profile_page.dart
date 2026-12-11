@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:kalo_app/core/constants/app_strings.dart';
+import 'package:kalo_app/core/providers/notification_settings_provider.dart';
+import 'package:kalo_app/core/router/route_names.dart';
 import 'package:kalo_app/features/auth/data/auth_repository.dart';
-import 'package:kalo_app/features/auth/presentation/login_page.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -74,7 +76,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text(AppStrings.profileUpdated)),
         );
-        Navigator.pop(context);
+        context.pop();
       }
     } catch (e) {
       if (mounted) {
@@ -90,6 +92,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final user = Supabase.instance.client.auth.currentUser;
+    final notifSettings = ref.watch(notificationSettingsProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.profileTitle)),
@@ -183,18 +186,123 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
                   const Gap(24),
                   const Divider(),
+                  const Gap(16),
+
+                  // Notification Settings Section
+                  Row(
+                    children: [
+                      const Icon(Icons.notifications_active_outlined, size: 22),
+                      const Gap(8),
+                      const Text(
+                        AppStrings.notifications,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const Spacer(),
+                      Switch(
+                        value: notifSettings.enabled,
+                        activeThumbColor: Colors.black,
+                        onChanged: (val) {
+                          ref
+                              .read(notificationSettingsProvider.notifier)
+                              .toggleEnabled(val);
+                        },
+                      ),
+                    ],
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      AppStrings.notificationsSubtitle,
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                    ),
+                  ),
+
+                  if (notifSettings.enabled) ...[
+                    const Gap(16),
+                    _buildTimeTile(
+                      context: context,
+                      title: AppStrings.breakfastReminder,
+                      time: notifSettings.breakfastTime,
+                      onTap: () async {
+                        final picked = await showTimePicker(
+                          context: context,
+                          initialTime: notifSettings.breakfastTime,
+                        );
+                        if (picked != null) {
+                          ref
+                              .read(notificationSettingsProvider.notifier)
+                              .setBreakfastTime(picked);
+                        }
+                      },
+                    ),
+                    _buildTimeTile(
+                      context: context,
+                      title: AppStrings.lunchReminder,
+                      time: notifSettings.lunchTime,
+                      onTap: () async {
+                        final picked = await showTimePicker(
+                          context: context,
+                          initialTime: notifSettings.lunchTime,
+                        );
+                        if (picked != null) {
+                          ref
+                              .read(notificationSettingsProvider.notifier)
+                              .setLunchTime(picked);
+                        }
+                      },
+                    ),
+                    _buildTimeTile(
+                      context: context,
+                      title: AppStrings.dinnerReminder,
+                      time: notifSettings.dinnerTime,
+                      onTap: () async {
+                        final picked = await showTimePicker(
+                          context: context,
+                          initialTime: notifSettings.dinnerTime,
+                        );
+                        if (picked != null) {
+                          ref
+                              .read(notificationSettingsProvider.notifier)
+                              .setDinnerTime(picked);
+                        }
+                      },
+                    ),
+                    const Gap(8),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text(
+                        AppStrings.streakSaverReminder,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      subtitle: const Text(
+                        AppStrings.streakSaverSubtitle,
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                      ),
+                      value: notifSettings.streakSaverEnabled,
+                      activeThumbColor: Colors.black,
+                      onChanged: (val) {
+                        ref
+                            .read(notificationSettingsProvider.notifier)
+                            .toggleStreakSaver(val);
+                      },
+                    ),
+                  ],
+
+                  const Gap(24),
+                  const Divider(),
                   const Gap(24),
 
                   TextButton.icon(
                     onPressed: () async {
+                      final router = GoRouter.of(context);
                       await ref.read(authRepositoryProvider).logout();
-                      if (mounted) {
-                        Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(builder: (_) => const LoginPage()),
-                          (route) => false,
-                        );
-                      }
+                      router.go(AppRoutes.login);
                     },
                     icon: const Icon(Icons.logout, color: Colors.red),
                     label: const Text(
@@ -205,6 +313,34 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                 ],
               ),
             ),
+    );
+  }
+
+  Widget _buildTimeTile({
+    required BuildContext context,
+    required String title,
+    required TimeOfDay time,
+    required VoidCallback onTap,
+  }) {
+    final formatted =
+        '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title, style: const TextStyle(fontSize: 14)),
+      trailing: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: Colors.grey[100],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey[300]!),
+        ),
+        child: Text(
+          formatted,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+        ),
+      ),
+      onTap: onTap,
     );
   }
 }

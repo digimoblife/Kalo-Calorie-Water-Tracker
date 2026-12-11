@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kalo_app/core/constants/app_strings.dart';
+import 'package:kalo_app/core/router/route_names.dart';
 import 'package:kalo_app/features/home/data/home_repository.dart';
 import 'package:kalo_app/features/logging/data/food_repository.dart';
-import 'package:kalo_app/features/logging/presentation/add_food_page.dart';
-import 'package:kalo_app/features/history/presentation/history_page.dart';
-import 'package:kalo_app/features/profile/presentation/profile_page.dart';
 import 'package:kalo_app/core/services/streak_service.dart';
 import 'package:kalo_app/features/home/presentation/widgets/streak_milestone_dialog.dart';
 import 'package:kalo_app/features/home/presentation/widgets/weekly_insights_card.dart';
 import 'package:kalo_app/features/home/presentation/widgets/water_progress_ring.dart';
 import 'package:kalo_app/features/home/presentation/widgets/macro_progress_rings.dart';
-import 'package:kalo_app/features/recap/presentation/monthly_recap_page.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -37,10 +35,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           icon: const Icon(Icons.history_edu),
           tooltip: AppStrings.historyTooltip,
           onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const HistoryPage()),
-            );
+            context.push(AppRoutes.history);
           },
         ),
 
@@ -101,10 +96,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
             tooltip: AppStrings.myProfile,
             onPressed: () async {
-              await Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ProfilePage()),
-              );
+              await context.push(AppRoutes.profile);
               ref.invalidate(dashboardDataProvider);
             },
           ),
@@ -221,10 +213,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   // Monthly Recap Banner
                   InkWell(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const MonthlyRecapPage()),
-                      );
+                      context.push(AppRoutes.recap);
                     },
                     borderRadius: BorderRadius.circular(16),
                     child: Container(
@@ -427,10 +416,7 @@ class _HomePageState extends ConsumerState<HomePage> {
 
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          await Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AddFoodPage()),
-          );
+          await context.push(AppRoutes.addFood);
           ref.invalidate(dashboardDataProvider);
         },
         backgroundColor: Colors.black,

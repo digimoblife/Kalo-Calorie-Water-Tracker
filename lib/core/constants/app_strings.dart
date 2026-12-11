@@ -141,4 +141,38 @@ class AppStrings {
   static const String madeWithKalo = 'created with Kalo.';
   static const String noRecapData = 'Not enough log data for this month yet. Start tracking today!';
   static const String keepBuildingHabit = 'Keep building your healthy habit!';
+
+  // ==========================================
+  // Phase 1: Notifications & Settings
+  // ==========================================
+  static const String notifications = 'Notifications';
+  static const String notificationsSubtitle = 'Manage your reminders and streak alerts';
+  static const String enableNotifications = 'Enable Notifications';
+  static const String mealReminders = 'Meal Reminders';
+  static const String breakfastReminder = 'Breakfast Reminder';
+  static const String lunchReminder = 'Lunch Reminder';
+  static const String dinnerReminder = 'Dinner Reminder';
+  static const String streakSaverReminder = 'Streak Saver Alert';
+  static const String streakSaverSubtitle = 'Get reminded at 8:45 PM if you haven\'t logged any food today.';
+  
+  // In-App Permission Prompt
+  static const String stayOnTrack = 'Stay on Track 🔥';
+  static const String stayOnTrackDesc = 'Get gentle reminders at meal times and keep your daily streak alive. No spam, ever.';
+  static const String enableReminders = 'Enable Reminders';
+  static const String notNow = 'Not Now';
+
+  // Notification Copy (Pushed to System Tray)
+  static const String notifBreakfastTitle = "What's for breakfast? 🍳";
+  static const String notifBreakfastBody = "Fuel your body before taking on the day!";
+  static const String notifLunchTitle = "Lunch break time! 🥗";
+  static const String notifLunchBody = "Keep your energy steady. Don't forget to log your meal!";
+  static const String notifDinnerTitle = "Dinner is served! 🍲";
+  static const String notifDinnerBody = "One more log to complete your daily nutrition goals.";
+  static const String notifStreakTitle = "Don't lose your streak! 🔥";
+  static const String notifStreakBody = "You haven't logged any food today. Keep the flame alive!";
+
+  // Router / Error Page
+  static const String pageNotFound = 'Page Not Found';
+  static const String pageNotFoundDesc = 'The page you are looking for does not exist.';
+  static const String backToHome = 'Back to Home';
 }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:kalo_app/core/constants/app_strings.dart';
-import 'package:kalo_app/features/home/presentation/home_page.dart';
+import 'package:kalo_app/core/router/app_router.dart';
+import 'package:kalo_app/core/router/route_names.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -99,9 +101,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           .eq('id', user.id);
 
       if (mounted) {
-        Navigator.of(
-          context,
-        ).pushReplacement(MaterialPageRoute(builder: (_) => const HomePage()));
+        markOnboardingComplete();
+        context.go(AppRoutes.home);
       }
     } catch (e) {
       if (mounted) {
