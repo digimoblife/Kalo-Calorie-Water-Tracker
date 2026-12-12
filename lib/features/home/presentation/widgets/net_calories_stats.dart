@@ -24,9 +24,9 @@ class NetCaloriesStats extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _stat(AppStrings.foodIntake, '+$intake'),
+          _stat(AppStrings.foodIntake, intake == 0 ? '0' : '+$intake'),
           _divider(),
-          _stat(AppStrings.exerciseBurned, '-$burned'),
+          _stat(AppStrings.exerciseBurned, burned == 0 ? '0' : '-$burned'),
           _divider(),
           _stat(AppStrings.remaining, '$remaining'),
         ],

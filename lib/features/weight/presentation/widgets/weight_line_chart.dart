@@ -78,9 +78,12 @@ class WeightLineChart extends StatelessWidget {
               sideTitles: SideTitles(
                 showTitles: true,
                 reservedSize: 24,
-                interval: span / 3,
+                interval: (span / 3).ceilToDouble().clamp(1.0, double.infinity),
                 getTitlesWidget: (value, meta) {
-                  if (value == meta.min && span > 2) {
+                  // Only label real data range, once per whole day.
+                  if (value < spots.first.x ||
+                      value > spots.last.x ||
+                      value != value.roundToDouble()) {
                     return const SizedBox.shrink();
                   }
                   return Padding(
